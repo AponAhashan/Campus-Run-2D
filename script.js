@@ -114,106 +114,197 @@ const PIXEL_PALETTE = {
   S: '#d4d4d8'  // Soft cool grey body shading
 };
 
-// Run Frame 1 (18x25)
+// Realistic 4-Frame Run Cycle (20x25)
+// Frame 1: Full Wide Stride (Right leg forward, left leg extended back, arms pumping)
 const HERO_RUN_1 = [
-  '.....KKKKKK.......',
-  '....KCCCCCCK......',
-  '...KCCCCCCCCK.....',
-  '..KCCCCCKKKKKKK...',
-  '..KCCCKDDDDDDDDK..',
-  '..KKKDDDDKKKKKK...',
-  '...KWWWWWWWK......',
-  '...KWWWWWWWK......',
-  '...KSWWWWWSK......',
-  '....KSSSSSK.......',
-  '...KKBKKKBKK......',
-  '.KKBBKWWWKBBK.....',
-  'KGBBKKWWWKWWWK....',
-  'KGBBKWWKKWWWWK....',
-  'KBBBKWWKWWWWWKK...',
-  'KBBBKSSKWWWWWSK...',
-  '.KKK.KKSSSSSSK....',
-  '....KWWWK.KWWWK...',
-  '...KWWWK...KWWWK..',
-  '..KWWWK.....KWWWK.',
-  '..KSSWK.....KSSWKK',
-  '.KWWWWKK....KWWWWK',
-  '.KKKKKK......KKKKK',
-  '..................',
-  '..................'
+  '......KKKKKK........',
+  '.....KCCCCCCK.......',
+  '....KCCCCCCCCK......',
+  '...KCCCCCKKKKKKK....',
+  '...KCCCKDDDDDDDDK...',
+  '...KKKDDDDKKKKKK....',
+  '....KWWWWWWWK.......',
+  '....KWWWWWWWK.......',
+  '....KSWWWWWSK.......',
+  '.....KSSSSSK........',
+  '...KKBKKKBKK........',
+  '.KKBBKWWWKBBKK......',
+  'KGBBKKWWWKWWWWK.....',
+  'KGBBKWWKKWWWWWWK....',
+  'KBBBKWWKWWWWWSSK....',
+  'KBBBKSSKWWWWWKK.....',
+  '.KKK.KKSSSSSK.......',
+  '...KKWWWK.KWWWKK....',
+  '..KWWWK.....KWWWKK..',
+  '.KWWWK.......KSSWWK.',
+  'KSSWKK.......KWWWWKK',
+  'KWWWWK........KKKKKK',
+  'KKKKKK..............',
+  '....................',
+  '....................'
 ];
 
-// Run Frame 2 (18x25)
+// Frame 2: Mid-Stride / Flight Phase (Legs gathering, body lifted)
 const HERO_RUN_2 = [
-  '.....KKKKKK.......',
-  '....KCCCCCCK......',
-  '...KCCCCCCCCK.....',
-  '..KCCCCCKKKKKKK...',
-  '..KCCCKDDDDDDDDK..',
-  '..KKKDDDDKKKKKK...',
-  '...KWWWWWWWK......',
-  '...KWWWWWWWK......',
-  '...KSWWWWWSK......',
-  '....KSSSSSK.......',
-  '...KKBKKKBKK......',
-  '.KKBBKWWWKBBK.....',
-  'KGBBKKWWWWWWWK....',
-  'KGBBKWWWWWWWK.....',
-  'KBBBKWWKKWWWK.....',
-  'KBBBKWWKSSWWK.....',
-  '.KKK.KKSSSSK......',
-  '.....KWWWKWWK.....',
-  '......KWWKWWK.....',
-  '.....KWWWK.KSSK...',
-  '....KSSWKK..KK....',
-  '....KWWWWK........',
-  '....KKKKKK........',
-  '..................',
-  '..................'
+  '......KKKKKK........',
+  '.....KCCCCCCK.......',
+  '....KCCCCCCCCK......',
+  '...KCCCCCKKKKKKK....',
+  '...KCCCKDDDDDDDDK...',
+  '...KKKDDDDKKKKKK....',
+  '....KWWWWWWWK.......',
+  '....KWWWWWWWK.......',
+  '....KSWWWWWSK.......',
+  '.....KSSSSSK........',
+  '....KKBKKKBKK.......',
+  '..KKBBKWWWKBBK......',
+  '.KGBBKKWWWWWWWK.....',
+  '.KGBBKWWWWWWWK......',
+  '.KBBBKWWKKWWWK......',
+  '.KBBBKWWKSSWWK......',
+  '..KKK.KKSSSSK.......',
+  '.....KWWWKWWWK......',
+  '....KWWWK.KWWWK.....',
+  '...KSSWKK..KSSWK....',
+  '...KWWWWK..KWWWWK...',
+  '...KKKKKK..KKKKK....',
+  '....................',
+  '....................',
+  '....................'
 ];
 
-// Jump Frame (18x25)
-const HERO_JUMP = [
-  '....KKKKKK........',
-  '...KCCCCCCK.......',
-  '..KCCCCCCCCK......',
-  '.KCCCCCKKKKKKK....',
-  '.KCCCKDDDDDDDDK...',
-  '.KKKDDDDKKKKKK....',
-  '..KWWWWWWWK.......',
-  '..KWWWWWWWK.......',
-  '..KSWWWWWSK.......',
-  '...KSSSSSK........',
-  '..KKBKKKBKK.......',
-  'KKBBKWWWKBBKK.....',
-  'GBBKKWWWWWWWK.....',
-  'GBBKWWKWWWWWK.....',
-  'WWK.KKWWWWWSK.....',
-  'KK...KSSSSSK......',
-  '....KWWWK.KWWWK...',
-  '...KSSWK...KSSWKK.',
-  '..KWWWWKK..KWWWWK.',
-  '..KKKKKK....KKKKK.',
-  '..................',
-  '..................',
-  '..................',
-  '..................',
-  '..................'
+// Frame 3: Opposite Full Stride (Left leg forward, right leg back)
+const HERO_RUN_3 = [
+  '......KKKKKK........',
+  '.....KCCCCCCK.......',
+  '....KCCCCCCCCK......',
+  '...KCCCCCKKKKKKK....',
+  '...KCCCKDDDDDDDDK...',
+  '...KKKDDDDKKKKKK....',
+  '....KWWWWWWWK.......',
+  '....KWWWWWWWK.......',
+  '....KSWWWWWSK.......',
+  '.....KSSSSSK........',
+  '...KKBKKKBKK........',
+  '.KKBBKWWWKBBKK......',
+  'KGBBKKWWWWWWWK......',
+  'KGBBKWWWWWWWK.......',
+  'KBBBKWWWWWWKK.......',
+  'KBBBKSSSSSK.........',
+  '.KKK.KSSSSSK........',
+  '....KWWWK.KWWWKK....',
+  '...KWWWK....KWWWKK..',
+  '..KSSWK......KSSWWK.',
+  '.KWWWWKK.....KWWWWKK',
+  '.KKKKKK.......KKKKKK',
+  '....................',
+  '....................',
+  '....................'
 ];
 
-// Slide Frame (24x11)
+// Frame 4: Passing / Push-off Phase
+const HERO_RUN_4 = [
+  '......KKKKKK........',
+  '.....KCCCCCCK.......',
+  '....KCCCCCCCCK......',
+  '...KCCCCCKKKKKKK....',
+  '...KCCCKDDDDDDDDK...',
+  '...KKKDDDDKKKKKK....',
+  '....KWWWWWWWK.......',
+  '....KWWWWWWWK.......',
+  '....KSWWWWWSK.......',
+  '.....KSSSSSK........',
+  '....KKBKKKBKK.......',
+  '..KKBBKWWWKBBK......',
+  '.KGBBKKWWWKWWWK.....',
+  '.KGBBKWWKKWWWWK.....',
+  '.KBBBKWWKWWWWWK.....',
+  '.KBBBKSSKWWWWK......',
+  '..KKK.KKSSSSK.......',
+  '......KWWWKWWK......',
+  '.....KWWWK.KWWK.....',
+  '....KSSWK...KSSK....',
+  '...KWWWWKK...KK.....',
+  '...KKKKKK...........',
+  '....................',
+  '....................',
+  '....................'
+];
+
+const HERO_RUN_FRAMES = [HERO_RUN_1, HERO_RUN_2, HERO_RUN_3, HERO_RUN_4];
+
+// Realistic Jump Ascent Frame (20x25 - knee tucked up, back leg trailing, arms up)
+const HERO_JUMP_UP = [
+  '.....KKKKKK.........',
+  '....KCCCCCCK........',
+  '...KCCCCCCCCK.......',
+  '..KCCCCCKKKKKKK.....',
+  '..KCCCKDDDDDDDDK....',
+  '..KKKDDDDKKKKKK.....',
+  '...KWWWWWWWK........',
+  '...KWWWWWWWK........',
+  '...KSWWWWWSK........',
+  '....KSSSSSK.........',
+  '..KKBKKKBKK.........',
+  'KKBBKWWWKBBKK.......',
+  'GBBKKWWWWWWWWK......',
+  'GBBKWWKWWWWWWK......',
+  'WWK.KKWWWWWSK.......',
+  'KK...KSSSSSK........',
+  '....KWWWK.KWWWKK....',
+  '...KSSWK...KSSWWKK..',
+  '..KWWWWKK...KWWWWK..',
+  '..KKKKKK.....KKKKK..',
+  '....................',
+  '....................',
+  '....................',
+  '....................',
+  '....................'
+];
+
+// Realistic Jump Descent Frame (20x25 - legs reaching forward for landing)
+const HERO_JUMP_DOWN = [
+  '.....KKKKKK.........',
+  '....KCCCCCCK........',
+  '...KCCCCCCCCK.......',
+  '..KCCCCCKKKKKKK.....',
+  '..KCCCKDDDDDDDDK....',
+  '..KKKDDDDKKKKKK.....',
+  '...KWWWWWWWK........',
+  '...KWWWWWWWK........',
+  '...KSWWWWWSK........',
+  '....KSSSSSK.........',
+  '..KKBKKKBKK.........',
+  'KKBBKWWWKBBKK.......',
+  'GBBKKWWWWWWWK.......',
+  'GBBKWWKWWWWWK.......',
+  'WWK.KKWWWWWSK.......',
+  'KK...KSSSSSK........',
+  '.....KWWWKWWWK......',
+  '....KWWWK.KWWWK.....',
+  '...KSSWKK..KSSWKK...',
+  '..KWWWWK...KWWWWK...',
+  '..KKKKKK...KKKKKK...',
+  '....................',
+  '....................',
+  '....................',
+  '....................'
+];
+
+// Realistic Dynamic Baseball-Style Low Slide Frame (26x12)
 const HERO_SLIDE = [
-  '.............KKKKKK.....',
-  '............KCCCCCCK....',
-  '...........KCCCCCCCCK...',
-  '..........KCCCCCKKKKKKK.',
-  '..........KCCCKDDDDDDDDK',
-  '.....KKKK..KKKDDDDKKKKK.',
-  '..KKKWWWWKKKKBKKKWWWWWK.',
-  '.KSSWWWWWKBBBKWWWWWWWWK.',
-  'KWWWWWWWWKBBBKWWWWWWSSK.',
-  'KKKKKKKKKKKKKKKKKKKKKK..',
-  '........................'
+  '..............KKKKKK......',
+  '.............KCCCCCCK.....',
+  '............KCCCCCCCCK....',
+  '...........KCCCCCKKKKKKK..',
+  '...........KCCCKDDDDDDDDK.',
+  '......KKKK..KKKDDDDKKKKK..',
+  '...KKKWWWWKKKKBKKKWWWWWWK.',
+  '.KKSSWWWWWKBBBKWWWWWWWWWKK',
+  'KWWWWWWWWWKBBBKWWWWWWWWSSK',
+  'KSSWWWWWWWKBBBKWWWWWWWWWWK',
+  'KKKKKKKKKKKKKKKKKKKKKKKKK.',
+  '..........................'
 ];
 
 // Preload per-level background images safely
@@ -1116,17 +1207,18 @@ let speed = 3.6;
 let frame = 0;
 let obstacles = [];
 let spawnTimer = 100;
+let landDustTimer = 0;
 
 const player = {
   x: 46,
   y: 0,
-  w: 38,
-  h: 56,
-  normalH: 56,
-  duckH: 30,
+  w: 44,
+  h: 68,
+  normalH: 68,
+  duckH: 34,
   vy: 0,
   gravity: 0.56,
-  jumpForce: -12.6,
+  jumpForce: -12.8,
   grounded: true,
   ducking: false,
   slideProgress: 0,
@@ -1224,6 +1316,7 @@ function startLevel(lvl) {
   frame = 0;
   obstacles = [];
   spawnTimer = 98;
+  landDustTimer = 0;
 
   hudLevelLabelEl.textContent = `LEVEL ${currentLevel}`;
   hudLevelEl.textContent = cfg.name;
@@ -1260,8 +1353,9 @@ function jump() {
     player.h = player.normalH;
     player.vy = player.jumpForce;
     player.grounded = false;
-    player.scaleX = 0.9;
-    player.scaleY = 1.12;
+    player.scaleX = 0.86;
+    player.scaleY = 1.15;
+    landDustTimer = 8;
     if (duckBtn) duckBtn.classList.remove('active-press');
     playJumpSound();
   }
@@ -1272,7 +1366,7 @@ function setDuck(active) {
   if (active && player.grounded) {
     if (!player.ducking) {
       playSlideSound();
-      player.scaleX = 1.14;
+      player.scaleX = 1.16;
       player.scaleY = 0.82;
     }
     player.ducking = true;
@@ -1285,8 +1379,8 @@ function setDuck(active) {
     player.h = player.normalH;
     if (player.grounded) {
       player.y = groundY - player.h;
-      player.scaleX = 0.94;
-      player.scaleY = 1.06;
+      player.scaleX = 0.92;
+      player.scaleY = 1.08;
     }
   }
 }
@@ -1408,7 +1502,7 @@ function createObstacleFromKey(key) {
         accent: '#ef4444',
         reason: 'Hit by Announcement! Hold SLIDE to pass under.',
         x: spawnX,
-        y: groundY - 62,
+        y: groundY - 66,
         w: 118,
         h: 26
       };
@@ -1439,7 +1533,7 @@ function createObstacleFromKey(key) {
         accent: '#f59e0b',
         reason: 'Hit by Assignment! Hold SLIDE to pass under.',
         x: spawnX,
-        y: groundY - 62,
+        y: groundY - 66,
         w: 102,
         h: 26
       };
@@ -1450,7 +1544,7 @@ function createObstacleFromKey(key) {
           label: 'Girls',
           reason: 'Hit by jumping Girls! Hold SLIDE to pass under.',
           x: spawnX,
-          y: groundY - 76,
+          y: groundY - 78,
           w: 42,
           h: 34,
           hopPhase: Math.random() * Math.PI * 2
@@ -1482,7 +1576,7 @@ function createObstacleFromKey(key) {
         accent: '#06b6d4',
         reason: 'Hit by a big Project box! Hold SLIDE to pass under.',
         x: spawnX,
-        y: groundY - 62,
+        y: groundY - 66,
         w: 114,
         h: 28
       };
@@ -1502,7 +1596,7 @@ function createObstacleFromKey(key) {
         label: 'Dancers',
         reason: 'Hit by jumping Dancers! Hold SLIDE to cross under.',
         x: spawnX,
-        y: groundY - 76,
+        y: groundY - 78,
         w: 58,
         h: 34,
         hopPhase: Math.random() * Math.PI * 2
@@ -1513,7 +1607,7 @@ function createObstacleFromKey(key) {
         label: 'Band song',
         reason: 'Hit by jumping singer! Hold SLIDE to go under.',
         x: spawnX,
-        y: groundY - 64,
+        y: groundY - 68,
         w: 38,
         h: 30,
         hopPhase: Math.random() * Math.PI * 2
@@ -1606,7 +1700,7 @@ function createObstacleFromKey(key) {
         accent: '#e11d48',
         reason: 'Hit by long Exams box! Hold SLIDE to cross.',
         x: spawnX,
-        y: groundY - 62,
+        y: groundY - 66,
         w: 144,
         h: 26
       };
@@ -1626,7 +1720,7 @@ function createObstacleFromKey(key) {
         label: 'Hall Officers',
         reason: 'Hit by jumping Hall Officers! Hold SLIDE to pass under.',
         x: spawnX,
-        y: groundY - 76,
+        y: groundY - 78,
         w: 44,
         h: 34,
         hopPhase: Math.random() * Math.PI * 2
@@ -1638,7 +1732,7 @@ function createObstacleFromKey(key) {
         accent: '#dc2626',
         reason: 'Hit by Complain box! Hold SLIDE to pass under.',
         x: spawnX,
-        y: groundY - 62,
+        y: groundY - 66,
         w: 104,
         h: 26
       };
@@ -1679,7 +1773,7 @@ function createObstacleFromKey(key) {
         accent: '#b45309',
         reason: 'Got Bashh! Hold SLIDE to cross under the long box.',
         x: spawnX,
-        y: groundY - 62,
+        y: groundY - 66,
         w: 142,
         h: 26
       };
@@ -1689,7 +1783,7 @@ function createObstacleFromKey(key) {
         label: 'Boro Apu',
         reason: 'Hit by jumping Boro Apu! Hold SLIDE to go under.',
         x: spawnX,
-        y: groundY - 76,
+        y: groundY - 78,
         w: 40,
         h: 34,
         hopPhase: Math.random() * Math.PI * 2
@@ -1762,57 +1856,94 @@ function drawPixelMatrix(matrix, centerX, bottomY, pixelSize) {
 
 function drawHero() {
   const targetSlide = player.ducking && player.grounded ? 1 : 0;
-  player.slideProgress += (targetSlide - player.slideProgress) * 0.32;
+  player.slideProgress += (targetSlide - player.slideProgress) * 0.34;
   const sp = player.slideProgress;
 
-  const slideForward = sp * 8;
+  const slideForward = sp * 12;
   const x = player.x + slideForward;
-  const cycle = frame * (0.24 + speed * 0.02);
-  const runBob = player.grounded && !player.ducking ? Math.abs(Math.sin(cycle)) * 2.5 : 0;
+
+  // 4-step realistic running stride cadence
+  const strideRate = 0.24 + speed * 0.025;
+  const rawPhase = (frame * strideRate) % 4;
+  const strideIdx = Math.floor(rawPhase);
+  const isFlightStep = strideIdx === 1 || strideIdx === 3;
+
+  // Natural vertical bounce synchronized with foot-strike vs mid-air phase
+  const runBob =
+    player.grounded && !player.ducking
+      ? (isFlightStep ? 4.2 : 0.6) + Math.abs(Math.sin(rawPhase * Math.PI)) * 1.4
+      : 0;
   const y = player.y - runBob;
 
-  // Ground Shadow
+  // Dynamic Ground Shadow (shrinks on jump & mid-stride flight, widens on slide)
   const heightAboveGround = Math.max(0, groundY - (player.y + player.h));
-  const shadowScale = Math.max(0.55, 1 - heightAboveGround / 140);
-  const shadowWidth = (player.w * (0.62 + sp * 0.28)) * shadowScale;
-  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  const flightShadowFactor = player.grounded && !player.ducking && isFlightStep ? 0.86 : 1;
+  const shadowScale = Math.max(0.45, 1 - heightAboveGround / 150) * flightShadowFactor;
+  const shadowWidth = player.w * (0.62 + sp * 0.42) * shadowScale;
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.beginPath();
   ctx.ellipse(
     x + player.w * 0.52,
     groundY + 3,
     shadowWidth,
-    4.5 * shadowScale,
+    5 * shadowScale,
     0,
     0,
     Math.PI * 2
   );
   ctx.fill();
 
-  // Slide Dust Particles
-  if (sp > 0.25 && player.grounded && playing) {
-    for (let d = 0; d < 4; d++) {
-      const p = ((frame * speed * 0.045 + d * 0.25) % 1);
-      const puffX = x - 6 - p * 34;
-      const puffY = groundY - 2 - p * 11 * sp;
-      const puffR = (1 - p) * 4.2 * sp;
+  // Slide Dust & Friction Speed Lines
+  if (sp > 0.2 && player.grounded && playing) {
+    for (let d = 0; d < 6; d++) {
+      const p = (frame * speed * 0.055 + d * 0.17) % 1;
+      const puffX = x - 4 - p * 46;
+      const puffY = groundY - 2 - p * 14 * sp;
+      const puffR = (1 - p) * 5.2 * sp;
       if (puffR > 0.4) {
-        ctx.fillStyle = `rgba(130, 130, 124, ${(1 - p) * 0.42 * sp})`;
+        ctx.fillStyle = `rgba(120, 120, 114, ${(1 - p) * 0.48 * sp})`;
         ctx.beginPath();
         ctx.arc(puffX, puffY, puffR, 0, Math.PI * 2);
         ctx.fill();
       }
     }
+
+    // Crisp motion streak lines above sliding body
+    ctx.strokeStyle = `rgba(255, 255, 255, ${0.55 * sp})`;
+    ctx.lineWidth = 2;
+    for (let s = 0; s < 2; s++) {
+      const ly = groundY - 14 - s * 10;
+      const lx = x - 10 - ((frame * 5 + s * 18) % 24);
+      ctx.beginPath();
+      ctx.moveTo(lx, ly);
+      ctx.lineTo(lx - 22, ly);
+      ctx.stroke();
+    }
   }
 
-  // Run Dust Particles
-  if (player.grounded && !player.ducking && playing) {
-    for (let d = 0; d < 3; d++) {
-      const p = ((frame * speed * 0.035 + d * 0.34) % 1);
-      const puffX = x + 6 - p * 26;
-      const puffY = groundY - 2 - p * 7;
-      const puffR = (1 - p) * 3.6;
+  // Footstep & Landing Dust Puffs
+  if (landDustTimer > 0) {
+    landDustTimer--;
+    const t = 1 - landDustTimer / 10;
+    for (let side of [-1, 1]) {
+      const lx = x + player.w * 0.5 + side * (8 + t * 24);
+      const ly = groundY - 2 - Math.sin(t * Math.PI) * 6;
+      const lr = (1 - t) * 5.5;
+      if (lr > 0.5) {
+        ctx.fillStyle = `rgba(130, 130, 124, ${(1 - t) * 0.45})`;
+        ctx.beginPath();
+        ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (player.grounded && !player.ducking && playing) {
+    for (let d = 0; d < 4; d++) {
+      const p = (frame * speed * 0.042 + d * 0.25) % 1;
+      const puffX = x + 8 - p * 32;
+      const puffY = groundY - 2 - p * 9;
+      const puffR = (1 - p) * 4.2;
       if (puffR > 0.4) {
-        ctx.fillStyle = `rgba(120, 120, 114, ${(1 - p) * 0.34})`;
+        ctx.fillStyle = `rgba(115, 115, 108, ${(1 - p) * 0.36})`;
         ctx.beginPath();
         ctx.arc(puffX, puffY, puffR, 0, Math.PI * 2);
         ctx.fill();
@@ -1823,19 +1954,31 @@ function drawHero() {
   ctx.save();
   ctx.imageSmoothingEnabled = false;
 
+  // Dynamic body tilt: forward sprint lean when running, pitch with velocity in air, lean back on slide
+  let bodyTilt = 0;
+  if (sp > 0.35) {
+    bodyTilt = -0.14 * sp;
+  } else if (!player.grounded) {
+    bodyTilt = Math.max(-0.18, Math.min(0.2, player.vy * 0.015));
+  } else if (playing) {
+    bodyTilt = 0.075 + Math.sin(rawPhase * Math.PI) * 0.025;
+  }
+
   const pivotX = x + player.w * 0.5;
   const pivotY = y + player.h;
   ctx.translate(pivotX, pivotY);
+  ctx.rotate(bodyTilt);
   ctx.scale(player.scaleX, player.scaleY);
   ctx.translate(-pivotX, -pivotY);
 
   if (sp > 0.35) {
-    drawPixelMatrix(HERO_SLIDE, x + player.w * 0.55, y + player.h + 2, 2.7);
+    drawPixelMatrix(HERO_SLIDE, x + player.w * 0.58, y + player.h + 2, 3.35);
   } else if (!player.grounded) {
-    drawPixelMatrix(HERO_JUMP, x + player.w * 0.5, y + player.h + 4, 2.65);
+    const jumpSprite = player.vy < 1.2 ? HERO_JUMP_UP : HERO_JUMP_DOWN;
+    drawPixelMatrix(jumpSprite, x + player.w * 0.52, y + player.h + 5, 3.35);
   } else {
-    const runFrame = Math.floor(cycle / Math.PI) % 2 === 0 ? HERO_RUN_1 : HERO_RUN_2;
-    drawPixelMatrix(runFrame, x + player.w * 0.5, y + player.h + 4, 2.65);
+    const runFrame = playing ? HERO_RUN_FRAMES[strideIdx] : HERO_RUN_2;
+    drawPixelMatrix(runFrame, x + player.w * 0.52, y + player.h + 5, 3.35);
   }
 
   ctx.restore();
@@ -2041,7 +2184,7 @@ function drawObstacle(ob) {
     ctx.fillRect(x + w / 2 - 1.5, y + 10, 3, 10);
   } else if (kind === 'dancers_high_jump' || kind === 'girls_high_jump') {
     const highHop = Math.abs(Math.sin(frame * 0.085 + (ob.hopPhase || 0))) * 46;
-    const baseTop = groundY - 76 - highHop;
+    const baseTop = groundY - 78 - highHop;
     labelY = baseTop - 12;
 
     if (kind === 'dancers_high_jump') {
@@ -2052,7 +2195,7 @@ function drawObstacle(ob) {
     }
   } else if (kind === 'officers_high_jump') {
     const highHop = Math.abs(Math.sin(frame * 0.085 + (ob.hopPhase || 0))) * 46;
-    const oy = groundY - 76 - highHop;
+    const oy = groundY - 78 - highHop;
     labelY = oy - 12;
 
     ctx.fillStyle = '#111111';
@@ -2068,7 +2211,7 @@ function drawObstacle(ob) {
     ctx.fillRect(x + 22, oy + 6, 3, 3);
   } else if (kind === 'boroapu_high_jump') {
     const highHop = Math.abs(Math.sin(frame * 0.085 + (ob.hopPhase || 0))) * 46;
-    const ay = groundY - 76 - highHop;
+    const ay = groundY - 78 - highHop;
     labelY = ay - 12;
 
     drawLongHairGirl(x + 2, ay, 44, '#be185d', false);
@@ -2347,7 +2490,7 @@ function drawObstacle(ob) {
 }
 
 function hits(a, b) {
-  const pad = 2;
+  const pad = 3;
   return (
     a.x + pad < b.x + b.w - pad &&
     a.x + a.w - pad > b.x + pad &&
@@ -2490,8 +2633,9 @@ function gameLoop(now) {
       player.y = groundY - player.h;
       player.vy = 0;
       player.grounded = true;
-      player.scaleX = 1.08;
-      player.scaleY = 0.92;
+      player.scaleX = 1.14;
+      player.scaleY = 0.86;
+      landDustTimer = 10;
     }
   }
 
