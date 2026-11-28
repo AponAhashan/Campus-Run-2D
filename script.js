@@ -103,98 +103,99 @@ const LEVELS_CONFIG = [
   }
 ];
 
-// Pixel Art Hero Palette (Cap + Black Bag + White T-Shirt + Grey Pants + Book)
+// Official Pixel Art Character Palette (Faceless White Body + Brown Cap + Black Backpack)
 const PIXEL_PALETTE = {
-  K: '#111111', // Black outline, eyes & backpack
-  G: '#2d3748', // Dark charcoal shading for black backpack & cap
-  C: '#1e293b', // Cap body
-  R: '#dc2626', // Red cap accent / badge
-  H: '#3b2416', // Dark curly hair peeking under cap
-  S: '#f4c393', // Skin tone
-  W: '#ffffff', // White T-shirt
-  L: '#e2e8f0', // Soft shadow on white T-shirt
-  P: '#64748b', // Grey pants (matching reference)
-  D: '#334155', // Dark slate shoes
-  B: '#1d72b8', // Blue book cover
-  U: '#38bdf8'  // Light blue book highlight
+  K: '#111111', // Crisp black pixel outline & backpack
+  B: '#262626', // Dark charcoal backpack shading & straps
+  G: '#404040', // Backpack pocket highlight
+  C: '#8b5139', // Brown cap crown
+  D: '#693a27', // Darker brown cap shadow & under-brim
+  W: '#ffffff', // Pure white body
+  S: '#d4d4d8'  // Soft cool grey body shading
 };
 
-// Run Frame 1 (18x23)
+// Run Frame 1 (18x25)
 const HERO_RUN_1 = [
-  '.....KKKKKKKK.....',
-  '....KCCCCCCCCK....',
-  '...KCCCRCCCCCCKKKK',
-  '..KCCCCCCCCCCCCCCK',
-  '..KHHKKKKKKKKKKKK.',
-  '..KHHSSSSSSSSSK...',
-  '..KHKSSKKSSKKSSK..',
-  '...KKSSKKSSKKSSK..',
-  '....KSSSSSSSSSK...',
-  '....KSSSSKKKKK....',
-  '.....KSSSSSSK.....',
-  '..KKKKWWWWWWKK....',
-  '.KGGKKWKKKKWWWK...',
-  'KGGGKWWKWWKWWWWK..',
-  'KGGGKWWKWWKWBBBK..',
-  'KGGGKSSKWWKBUUBK..',
-  '.KKK.KKLLLLKBBBK..',
-  '....KPPPPPPPPKK...',
-  '....KPPPK.KPPPK...',
-  '...KPPPK...KPPPK..',
-  '..KDDDDK...KDDDDK.',
-  '..KKKKK.....KKKKK.',
-  '..................'
-];
-
-// Run Frame 2 (18x23)
-const HERO_RUN_2 = [
-  '.....KKKKKKKK.....',
-  '....KCCCCCCCCK....',
-  '...KCCCRCCCCCCKKKK',
-  '..KCCCCCCCCCCCCCCK',
-  '..KHHKKKKKKKKKKKK.',
-  '..KHHSSSSSSSSSK...',
-  '..KHKSSKKSSKKSSK..',
-  '...KKSSKKSSKKSSK..',
-  '....KSSSSSSSSSK...',
-  '....KSSSSKKKKK....',
-  '.....KSSSSSSK.....',
-  '..KKKKWWWWWWKK....',
-  '.KGGKKWKKKKWWWK...',
-  'KGGGKWWKWWKWWWWK..',
-  'KGGGKWWKWWKWBBBK..',
-  'KGGGKWWKSSKBUUBK..',
-  '.KKK.KKLLLLKBBBK..',
-  '.....KPPPPPPPK....',
-  '......KPPPKPPK....',
-  '.....KPPPK.KDDK...',
-  '....KDDDDK..KK....',
-  '....KKKKK.........',
-  '..................'
-];
-
-// Jump Frame (18x23)
-const HERO_JUMP = [
-  '....KKKKKKKK......',
+  '.....KKKKKK.......',
+  '....KCCCCCCK......',
   '...KCCCCCCCCK.....',
-  '..KCCCRCCCCCCKKKK.',
-  '.KCCCCCCCCCCCCCCK.',
-  '.KHHKKKKKKKKKKKK..',
-  '.KHHSSSSSSSSSK....',
-  '.KHKSSKKSSKKSSK...',
-  '..KKSSKKSSKKSSK...',
-  '...KSSSSSSSSSK....',
-  '...KSSSSKKKKK.....',
-  '....KSSSSSSK......',
-  '.KKKKWWWWWWKK.....',
-  'KGGKKWKKKKWWWK....',
-  'KGGKWWKWWKWWWWK...',
-  'KSSKWWKWWKWBBBK...',
-  '.KK.KKLLLLKBUUBK..',
-  '....KPPPPPPKBBBK..',
-  '...KPPPK.KPPPK....',
-  '..KDDDDK..KDDDDK..',
-  '..KKKKK....KKKKK..',
+  '..KCCCCCKKKKKKK...',
+  '..KCCCKDDDDDDDDK..',
+  '..KKKDDDDKKKKKK...',
+  '...KWWWWWWWK......',
+  '...KWWWWWWWK......',
+  '...KSWWWWWSK......',
+  '....KSSSSSK.......',
+  '...KKBKKKBKK......',
+  '.KKBBKWWWKBBK.....',
+  'KGBBKKWWWKWWWK....',
+  'KGBBKWWKKWWWWK....',
+  'KBBBKWWKWWWWWKK...',
+  'KBBBKSSKWWWWWSK...',
+  '.KKK.KKSSSSSSK....',
+  '....KWWWK.KWWWK...',
+  '...KWWWK...KWWWK..',
+  '..KWWWK.....KWWWK.',
+  '..KSSWK.....KSSWKK',
+  '.KWWWWKK....KWWWWK',
+  '.KKKKKK......KKKKK',
+  '..................',
+  '..................'
+];
+
+// Run Frame 2 (18x25)
+const HERO_RUN_2 = [
+  '.....KKKKKK.......',
+  '....KCCCCCCK......',
+  '...KCCCCCCCCK.....',
+  '..KCCCCCKKKKKKK...',
+  '..KCCCKDDDDDDDDK..',
+  '..KKKDDDDKKKKKK...',
+  '...KWWWWWWWK......',
+  '...KWWWWWWWK......',
+  '...KSWWWWWSK......',
+  '....KSSSSSK.......',
+  '...KKBKKKBKK......',
+  '.KKBBKWWWKBBK.....',
+  'KGBBKKWWWWWWWK....',
+  'KGBBKWWWWWWWK.....',
+  'KBBBKWWKKWWWK.....',
+  'KBBBKWWKSSWWK.....',
+  '.KKK.KKSSSSK......',
+  '.....KWWWKWWK.....',
+  '......KWWKWWK.....',
+  '.....KWWWK.KSSK...',
+  '....KSSWKK..KK....',
+  '....KWWWWK........',
+  '....KKKKKK........',
+  '..................',
+  '..................'
+];
+
+// Jump Frame (18x25)
+const HERO_JUMP = [
+  '....KKKKKK........',
+  '...KCCCCCCK.......',
+  '..KCCCCCCCCK......',
+  '.KCCCCCKKKKKKK....',
+  '.KCCCKDDDDDDDDK...',
+  '.KKKDDDDKKKKKK....',
+  '..KWWWWWWWK.......',
+  '..KWWWWWWWK.......',
+  '..KSWWWWWSK.......',
+  '...KSSSSSK........',
+  '..KKBKKKBKK.......',
+  'KKBBKWWWKBBKK.....',
+  'GBBKKWWWWWWWK.....',
+  'GBBKWWKWWWWWK.....',
+  'WWK.KKWWWWWSK.....',
+  'KK...KSSSSSK......',
+  '....KWWWK.KWWWK...',
+  '...KSSWK...KSSWKK.',
+  '..KWWWWKK..KWWWWK.',
+  '..KKKKKK....KKKKK.',
+  '..................',
+  '..................',
   '..................',
   '..................',
   '..................'
@@ -202,17 +203,17 @@ const HERO_JUMP = [
 
 // Slide Frame (24x11)
 const HERO_SLIDE = [
-  '.............KKKKKKKK...',
-  '............KCCCCCCCCK..',
-  '...........KCCCRCCCCCCKK',
-  '..........KCCCCCCCCCCCCK',
-  '..........KHHKKKKKKKKKK.',
-  '..........KHKSSKKSSKKSSK',
-  '.....KKKK..KKSSSSSSSSSK.',
-  '..KKKPPPPKKGGKWWWWWWKK..',
-  '.KDDDPPPPKGGGKWWWWBBBK..',
-  'KDDDKPPPPKGGGKLLLLBUUK..',
-  'KKKK.KKKKKKKKKKKKKKKK...'
+  '.............KKKKKK.....',
+  '............KCCCCCCK....',
+  '...........KCCCCCCCCK...',
+  '..........KCCCCCKKKKKKK.',
+  '..........KCCCKDDDDDDDDK',
+  '.....KKKK..KKKDDDDKKKKK.',
+  '..KKKWWWWKKKKBKKKWWWWWK.',
+  '.KSSWWWWWKBBBKWWWWWWWWK.',
+  'KWWWWWWWWKBBBKWWWWWWSSK.',
+  'KKKKKKKKKKKKKKKKKKKKKK..',
+  '........................'
 ];
 
 // Preload per-level background images safely
@@ -1829,12 +1830,12 @@ function drawHero() {
   ctx.translate(-pivotX, -pivotY);
 
   if (sp > 0.35) {
-    drawPixelMatrix(HERO_SLIDE, x + player.w * 0.55, y + player.h + 1, 2.75);
+    drawPixelMatrix(HERO_SLIDE, x + player.w * 0.55, y + player.h + 2, 2.7);
   } else if (!player.grounded) {
-    drawPixelMatrix(HERO_JUMP, x + player.w * 0.5, y + player.h + 2, 2.7);
+    drawPixelMatrix(HERO_JUMP, x + player.w * 0.5, y + player.h + 4, 2.65);
   } else {
     const runFrame = Math.floor(cycle / Math.PI) % 2 === 0 ? HERO_RUN_1 : HERO_RUN_2;
-    drawPixelMatrix(runFrame, x + player.w * 0.5, y + player.h + 2, 2.7);
+    drawPixelMatrix(runFrame, x + player.w * 0.5, y + player.h + 4, 2.65);
   }
 
   ctx.restore();
